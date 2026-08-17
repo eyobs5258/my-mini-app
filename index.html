@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telegram Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px 15px;
+      background-color: var(--tg-theme-bg-color, #ffffff);
+      color: var(--tg-theme-text-color, #000000);
+    }
+    button {
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--tg-theme-button-color, #0088cc);
+      color: var(--tg-theme-button-text-color, #ffffff);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2 id="user-greeting">እንኳን ደህና መጡ!</h2>
+  <p>ይህ የእርስዎ Telegram Mini App ነው::</p>
+  <br>
+  <button onclick="sendData()">መረጃ ላክ</button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      document.getElementById('user-greeting').innerText = `ሰላም ${tg.initDataUnsafe.user.first_name}! 👋`;
+    }
+
+    function sendData() {
+      tg.sendData("ሰላም ከቴሌግራም ሚኒ አፕ!");
+    }
+  </script>
+</body>
+</html
